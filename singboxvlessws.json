@@ -1,0 +1,81 @@
+{
+    "log": {
+        "level": "info"
+    },
+    "dns": {
+        "servers": [
+            {
+                "tag": "cloudflare",
+                "address": "1.1.1.1"
+            },
+            {
+                "tag": "google",
+                "address": "8.8.8.8"
+            },
+            {
+                "tag": "cloudflare_ipv6",
+                "address": "2606:4700:4700::1111"
+            },
+            {
+                "tag": "google_ipv6",
+                "address": "2001:4860:4860::8888"
+            }
+        ],
+        "strategy": "prefer_ipv4",
+        "final": "cloudflare"
+    },
+    "inbounds": [
+        {
+            "type": "vless",
+            "tag": "vless-ws-in",
+            "listen": "::",
+            "listen_port": 3001,
+            "users": [
+                {
+                    "uuid": ""
+                }
+            ],
+            "transport": {
+                "type": "ws",
+                "path": "/ray"
+            }
+        }
+    ],
+    "outbounds": [
+        {
+            "type": "direct",
+            "tag": "direct"
+        },
+        {
+            "type": "block",
+            "tag": "block"
+        }
+    ],
+    "route": {
+        "rules": [
+            {
+                "ip_cidr": [
+                    "0.0.0.0/8",
+                    "10.0.0.0/8",
+                    "100.64.0.0/10",
+                    "127.0.0.0/8",
+                    "169.254.0.0/16",
+                    "172.16.0.0/12",
+                    "192.0.0.0/24",
+                    "192.0.2.0/24",
+                    "192.88.99.0/24",
+                    "192.168.0.0/16",
+                    "198.18.0.0/15",
+                    "198.51.100.0/24",
+                    "203.0.113.0/24",
+                    "224.0.0.0/4",
+                    "240.0.0.0/4",
+                    "fc00::/7",
+                    "fe80::/10"
+                ],
+                "outbound": "block"
+            }
+        ],
+        "final": "direct"
+    }
+}

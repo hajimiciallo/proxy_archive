@@ -1,0 +1,77 @@
+{
+    "log": {
+        "loglevel": "warning"
+    },
+    "dns": {
+        "servers": [
+            "8.8.8.8",
+            "1.1.1.1"
+        ]
+    },
+    "routing": {
+        "domainStrategy": "AsIs",
+        "rules": [
+            {
+                "type": "field",
+                "ip": [
+                    "0.0.0.0/8",
+                    "10.0.0.0/8",
+                    "100.64.0.0/10",
+                    "127.0.0.0/8",
+                    "169.254.0.0/16",
+                    "172.16.0.0/12",
+                    "192.0.0.0/24",
+                    "192.0.2.0/24",
+                    "192.88.99.0/24",
+                    "192.168.0.0/16",
+                    "198.18.0.0/15",
+                    "198.51.100.0/24",
+                    "203.0.113.0/24",
+                    "224.0.0.0/4",
+                    "240.0.0.0/4",
+                    "fc00::/7",
+                    "fe80::/10"
+                ],
+                "outboundTag": "block"
+            }
+        ]
+    },
+    "inbounds": [
+        {
+            "protocol": "vmess",
+            "listen": "::",
+            "port": "",
+            "settings": {
+                "clients": [
+                    {
+                        "id": "",
+                        "level": 0,
+                        "alterId": 0
+                    }
+                ]
+            },
+            "streamSettings": {
+                "network": "ws",
+                "wsSettings": {
+                    "path": ""
+                }
+            }
+        }
+    ],
+    "outbounds": [
+        {
+            "tag": "direct",
+            "protocol": "freedom"
+        },
+        {
+            "tag": "block",
+            "protocol": "blackhole"
+        }
+    ]
+}
+
+
+vmess://ew0KICAidiI6ICIyIiwNCiAgInBzIjogInZtZXNzIiwNCiAgImFkZCI6ICJqc2xqam0uZHZhLnF6ei5pbyIsDQogICJwb3J0IjogIjQ0MyIsDQogICJpZCI6ICI3ODNkMTViMy1hYjBiLTQ4MDYtOTk0Yy0zYjMwYTdmODRlNzEiLA0KICAiYWlkIjogIjAiLA0KICAic2N5IjogImF1dG8iLA0KICAibmV0IjogInRjcCIsDQogICJ0eXBlIjogIiIsDQogICJob3N0IjogIiIsDQogICJwYXRoIjogIiIsDQogICJ0bHMiOiAiIiwNCiAgInNuaSI6ICJqc2xqam0uZHZhLnF6ei5pbyIsDQogICJhbHBuIjogIiIsDQogICJmcCI6ICIiLA0KICAiaW5zZWN1cmUiOiAiMCINCn0=
+vmess://d063f0b3-35bd-4b9b-be6a-1a7a1953778d@1.2.3.4:443?encryption=none&security=tls&sni=a.abc.org&insecure=0&allowInsecure=0&type=ws&path=jfksjifefaa#vless
+vmess://d063f0b3-35bd-4b9b-be6a-1a7a1953778d@1.2.3.4:443?aid=0&type=ws&path=abcdefg&security=tls&sni=a.abc.org&insecure=0#vmess
+vless://d063f0b3-35bd-4b9b-be6a-1a7a1953778d@1.2.3.4:443?encryption=none&security=tls&sni=a.abc.org&insecure=0&allowInsecure=0&type=ws&path=jfksjifefaa#vless
