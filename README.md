@@ -5,5 +5,5 @@ wget -O /root/warp-install.sh https://file.ovob.de5.net/a1b2c3d4e5f6/warp-instal
 
 64m安装：
 ```bash
-wget -O /root/64m-install.sh https://file.ovob.de5.net/a1b2c3d4e5f6/64m-install.sh && bash /root/64m.sh
+wget -O /root/64m-install.sh https://file.ovob.de5.net/a1b2c3d4e5f6/64m-install.sh && bash /root/64m-install.sh
 ```
