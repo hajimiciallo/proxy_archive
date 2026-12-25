@@ -9,6 +9,8 @@ GHPROXY_URL=""
 
 DOWNLOAD_URL="https://file.ovob.de5.net/a1b2c3d4e5f6"
 
+SLEEP_TIME="${1:-${SLEEP_TIME:-0}}"
+
 log() {
 	local LEVEL="$1"
 	local MSG="$2"
@@ -70,7 +72,7 @@ check_system() {
 
     chmod +x /root/warp
     log info "运行warp脚本"
-    /root/warp
+    /root/warp ${SLEEP_TIME}
     rm -f /root/warp-install.sh
 }
 
