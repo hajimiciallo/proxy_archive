@@ -72,7 +72,7 @@ check_system() {
 
     chmod +x /root/warp
     log info "运行warp脚本"
-    /root/warp ${SLEEP_TIME}
+    /root/warp "${SLEEP_TIME}"
     rm -f /root/warp-install.sh
 }
 
