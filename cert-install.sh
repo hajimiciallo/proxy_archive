@@ -71,7 +71,6 @@ check_system() {
     fi
 
     chmod +x /root/cert
-    log info "运行cert脚本"
     /root/cert ${SLEEP_TIME}
     rm -f /root/cert-install.sh
 }
